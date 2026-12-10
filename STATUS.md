@@ -2,7 +2,7 @@
 Estado real del proyecto. Actualízalo al terminar cada historia (quien la haga: Claude o Codex).
 
 **Al 09/12/2026**
-- Versión publicada: **0.10.0** (09/12/2026 19:30). Incluye el botón «Activar avisos», pero los avisos NO funcionan hasta configurar Supabase (migración 002, secretos VAPID y despliegue de la función avisos; ver docs/avisos-diarios.md).
+- Versión publicada: **0.10.0** (09/12/2026 19:30). Avisos diarios ACTIVOS en Supabase desde el 09/12 19:34: tabla push_subscriptions (migración 002), secretos VAPID_JWK/VAPID_SUBJECT/PUSH_CRON_SECRET, función avisos publicada (--no-verify-jwt), pg_cron «mi-jardin-avisos-0700» a las 13:00 UTC. Simulación correcta (0 teléfonos suscritos todavía). Falta: activar en un iPhone y comprobar la entrega real.
 - En línea: https://jescobaras84.github.io/mi-jardin/ (GitHub Pages, se publica sola con cada push a main).
 - Página de presentación: web/ en Netlify (mi-jardin-ma08.netlify.app).
 - Nube: Supabase (cuenta por correo con código, sincronización, familia, función «ia» con Gemini). No se usa Cloudflare Worker.

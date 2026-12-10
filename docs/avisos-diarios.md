@@ -1,6 +1,6 @@
 # MJ-20/21 — Avisos diarios
 
-Implementación local v0.10.0. No desplegada ni activada. Resumen del jardín completo para cada dispositivo suscrito; el reparto por responsable corresponde a la siguiente historia.
+Activado el 09/12/2026 con el flujo «Activar avisos» de GitHub Actions (.github/workflows/activar-avisos.yml), que hace los pasos 1, 2, 3, 5 y 6 de abajo sin exponer secretos. Resumen del jardín completo para cada dispositivo suscrito; el reparto por responsable corresponde a la siguiente historia.
 
 ## Activación controlada
 

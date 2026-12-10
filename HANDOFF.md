@@ -1,7 +1,11 @@
 # HANDOFF — Mi Jardín
 
-**Última sesión:** 09/12/2026 · Codex · GPT-6
+**Última sesión:** 09/12/2026 · Claude · Claude Opus 5.5 (activación) — antes: Codex · GPT-6 (implementación)
 **Historia:** MJ-20/21 — Avisos diarios a las 7:00 a. m. Costa Rica.
+
+## Activación (Claude, 09/12 19:34)
+Supabase quedó configurado con el flujo manual `.github/workflows/activar-avisos.yml` (Actions → Activar avisos): migración 002 aplicada, claves VAPID generadas dentro del flujo y guardadas como secretos (nunca impresas), función avisos publicada, pg_cron a las 13:00 UTC y simulación correcta. El flujo se puede repetir: conserva las VAPID y renueva el secreto del cron. `supabase-functions.yml` ahora publica también avisos cuando cambia.
+**Siguiente:** Jonathan activa los avisos en su iPhone (PWA instalada, Ajustes → Activar avisos) y confirma que llegue el aviso a las 7:00 a. m.; luego, avisos por responsable.
 
 ## Resultado
 Implementación local v0.10.0 preparada, sin despliegue ni activación en producción. Ajustes permite suscribir/desuscribir este dispositivo; el service worker muestra el aviso y abre el jardín. Cerrar sesión desactiva antes la suscripción.
