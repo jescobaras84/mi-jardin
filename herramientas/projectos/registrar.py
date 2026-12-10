@@ -3,7 +3,7 @@
 Se ejecuta desde la copia local del repo (doble clic en Registrar-en-ProjectOS.cmd). Hace:
   1. Comprueba que esta carpeta es el repo jescobaras84/mi-jardin y lo actualiza desde GitHub si está limpio en main.
   2. Abre ProjectOS si no está abierto, crea la ficha «Mi Jardín» (o reutiliza la existente) y la vincula con GitHub.
-  3. Con la skill ProjectOS carga las tareas pendientes de la v1 y pasa a «hecho» cada fila de docs/bitacora.md.
+  3. Con la skill ProjectOS carga las tareas pendientes de la v1 y pasa a «hecho» cada fila de CHANGELOG.md.
      Si una tarea con el mismo nombre ya existe, no la duplica.
 No mueve, borra ni modifica archivos del repo. Se puede repetir las veces que quieras.
 El resultado queda en resultado-registrar.txt junto a este script.
@@ -26,7 +26,7 @@ CATEGORY = "Personal"
 DESCRIPTION = ("App PWA para cuidar plantas (tierra e hidroponía) de Jonathan y su familia: riego, abono, pH/EC, "
                "diagnóstico con IA (Gemini en Supabase), fotos y avisos. Publicada en "
                "https://jescobaras84.github.io/mi-jardin/. v1 cierra el 23/12/2026. "
-               "La trabajan Claude (CLAUDE.md) y Codex (AGENTS.md); el avance de cada uno está en docs/bitacora.md.")
+               "La trabajan Claude (CLAUDE.md) y Codex (AGENTS.md); el avance de cada uno está en CHANGELOG.md.")
 LOCAL = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
 DATA = LOCAL / "ProjectOS"
 APP = LOCAL / "Programs" / "ProjectOS"
@@ -139,14 +139,14 @@ def task(title, status, summary, verification, next_step):
             "verification": cut(verification, 650), "next_step": cut(next_step, 650)}
 
 
-def bitacora():
-    path = REPO_DIR / "docs" / "bitacora.md"
+def changelog():
+    path = REPO_DIR / "CHANGELOG.md"
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) == 6 and re.fullmatch(r"\d{2}/\d{2}/\d{4}", cells[0]):
-            fecha, agente, historia, resultado, verif, siguiente = cells
-            rows.append(task(historia, "done", f"Hecho por {agente} el {fecha}. {resultado}",
+        if len(cells) == 7 and re.fullmatch(r"\d{2}/\d{2}/\d{4}", cells[0]):
+            fecha, agente, modelo, historia, resultado, verif, siguiente = cells
+            rows.append(task(historia, "done", f"Hecho por {agente} ({modelo}) el {fecha}. {resultado}",
                              verif, siguiente))
     return rows
 
@@ -215,8 +215,8 @@ def main():
     existing = {t["title"] for t in json.loads(out).get("tasks", [])}
     w(f"Tareas que ya tenía la ficha: {len(existing)}")
     w("")
-    w("=== Historias hechas (docs/bitacora.md) ===")
-    for t in bitacora():
+    w("=== Historias hechas (CHANGELOG.md) ===")
+    for t in changelog():
         w(f"  {t['title']}: {save(t, existing)}")
     w("=== Pendientes de la v1 ===")
     for title, summary, verif, nxt in PENDIENTES:

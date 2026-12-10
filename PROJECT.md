@@ -1,29 +1,29 @@
-# PROJECT.md — Mi Jardín
+# PROJECT — Mi Jardín
 
-## Descripción
+## Resumen
+App para cuidar plantas (tierra e hidroponía): riego, abono, pH/EC, recordatorios, diagnóstico por foto con IA,
+planes de tratamiento con prioridad, evolución con fotos, diario, hijos/esquejes. Dueño: Jonathan (no programa;
+construye con Claude Code + subagentes VoltAgent). Usuarios: Jonathan y su familia.
 
-App PWA para cuidar plantas (tierra e hidroponía) de Jonathan y su familia: riego, abono, pH/EC, diagnóstico con IA (Gemini en Supabase), fotos y avisos. Publicada en https://jescobaras84.github.io/mi-jardin/. v1 cierra el 23/12/2026. La trabajan Claude (CLAUDE.md) y Codex (AGENTS.md); el avance de cada uno está en docs/bitacora.md.
+## Objetivo del proyecto (v1, fin 23 dic 2026)
+Sacar la app de Claude: PWA instalable (GitHub Pages) + IndexedDB + Supabase (familia, sync, fotos)
++ IA y avisos en Supabase (Edge Functions). Plan completo: https://claude.ai/artifact/5W7SBB9zbzd8UwoPWqxZBj · docs/arquitectura.md · CAMBIOS.md (control de cambios).
 
-**Categoría:** Personal
+## Stack
+- app/: HTML/CSS/JS sin framework ni build. PWA (manifest + service worker).
+- Datos locales: IndexedDB (base "mi-jardin"). Nube: Supabase (Auth enlace mágico, Postgres + RLS, Storage).
+- supabase/functions/ia: Edge Function con Gemini (nivel gratis): identify, diagnose, compare, plan, care, propagation, match.
+  Se publica sola desde GitHub (.github/workflows/supabase-functions.yml). Avisos 7:00 CR (13:00 UTC) con Web Push: pendiente.
 
-## Objetivos
+## Estructura
+app/ (index.html, js/, css/, icons/, manifest.webmanifest, sw.js) · supabase/ (migraciones SQL y funciones) · docs/ · herramientas/projectos/ · web/ (página en Netlify)
 
-<!-- COMPLETAR: qué debe conseguir el proyecto y para quién -->
-
-## Tecnologías
-
-Detectadas automáticamente por ProjectOS el 2026-12-09 (revisar):
-
-<!-- COMPLETAR: tecnologías (no se detectó ninguna automáticamente) -->
-
-## Arquitectura
-
-<!-- COMPLETAR: componentes principales, flujo de datos y dónde vive cada cosa -->
-
-## Restricciones
-
-<!-- COMPLETAR: requisitos no negociables (plataforma, rendimiento, privacidad, presupuesto…) -->
-
-## Decisiones
-
-<!-- Formato: ### D-001 · Título (AAAA-MM-DD), seguido de contexto, decisión y alternativas descartadas. -->
+## Reglas
+- Siempre en español; fechas dd/mm/aaaa, zona America/Costa_Rica.
+- Una historia por sesión; no tocar nada fuera de la historia pedida.
+- NUNCA secretos en app/: claves de Gemini, DeepSeek, VAPID y service_role solo como secretos de Supabase o de GitHub.
+  En app/ solo URL de Supabase + anon key (protegida por RLS).
+- NUNCA datos reales en el repo (respaldos *.html/*.json de Jonathan van fuera). Datos de prueba inventados en docs/ejemplo.json.
+- No instalar paquetes sin preguntar. Sin alert/confirm/prompt: diálogos dentro de la página.
+- Conservar: tareas calculadas a partir de eventos (no guardadas), validación del JSON de la IA, guía local de síntomas sin conexión.
+- Al terminar cada historia: explicar cómo probarla en el iPhone y listar archivos cambiados; actualizar "Estado" abajo.

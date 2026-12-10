@@ -11,7 +11,7 @@ El script hace esto:
 - abre ProjectOS si está cerrado;
 - crea la ficha «Mi Jardín» y la vincula con GitHub;
 - carga los pendientes de la v1;
-- pasa cada fila de `docs/bitacora.md` a la ficha como tarea hecha, con quién la hizo (Claude o Codex).
+- pasa cada fila de `CHANGELOG.md` a la ficha como tarea hecha, con quién la hizo (Claude o Codex).
 
 No mueve ni borra nada.
 

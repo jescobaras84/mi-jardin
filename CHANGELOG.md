@@ -1,9 +1,13 @@
 # CHANGELOG — Mi Jardín
 
-Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+Una fila por historia terminada, al final y en orden. La escribe quien hizo el trabajo (Claude o Codex), en el mismo commit.
+Sin el carácter «|» dentro de las celdas. `herramientas/projectos/Registrar-en-ProjectOS.cmd` pasa estas filas a ProjectOS.
 
-## [Sin publicar]
-
-### Añadido
-
-- Memoria compartida para asistentes inicializada con ProjectOS (2026-12-09).
+| Fecha | Asistente | Modelo | Historia | Resultado | Verificación | Siguiente |
+|---|---|---|---|---|---|---|
+| 21/11/2026 | Claude | Claude Opus 5.5 | v0.8.0 Diseño profesional | Letra Geist local, paleta de la web, iconos Lucide, sin degradados; la función ia se publica sola desde GitHub | Revisión visual en el teléfono y publicación correcta en GitHub Pages y Supabase | Quitar invitados desde Ajustes |
+| 25/11/2026 | Claude | Claude Opus 5.5 | v0.8.1 Quitar invitados y personas | Quitar invitados y miembros desde Ajustes con confirmación dentro de la página | Prueba con Playwright y con cuentas reales | Tierra húmeda y Mis productos |
+| 25/11/2026 | Claude | Claude Opus 5.5 | v0.9.0 Tierra húmeda y Mis productos | Botón Húmeda que corre el riego, sugerencia de frecuencia, registro de productos y aplicaciones, abonos caseros en el recetario | Prueba con Playwright usando docs/ejemplo.json | Pulido visual con unslop |
+| 28/11/2026 | Claude | Claude Opus 5.5 | v0.9.1 Pulido visual (unslop) | Sin emojis en la interfaz, rojo solo para lo urgente, etiqueta de vivero cuando no hay foto | Revisión visual con capturas a 390 px | Pantalla sin parpadeo |
+| 28/11/2026 | Claude | Claude Opus 5.5 | v0.9.2 Sin parpadeo y fotos de galería | La pantalla solo actualiza lo que cambió; los botones de foto ofrecen cámara o galería | Prueba con Playwright: menú y scroll se conservan, la foto entra una vez; Pages publicado | Avisos diarios 7:00 a. m. |
+| 09/12/2026 | Claude | Claude Opus 5.5 | Preparar el repo para ProjectOS y Codex | AGENTS.md, PROJECT.md, STATUS.md, ROADMAP.md, HANDOFF.md y este CHANGELOG; script de registro en ProjectOS | Revisión de los archivos y prueba del lector del CHANGELOG; la app no cambió | Correr Registrar-en-ProjectOS.cmd en la Lenovo |
