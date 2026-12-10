@@ -1,0 +1,27 @@
+# Activa los avisos diarios (MJ-20/21) en Supabase. Solo se ejecuta a mano (Actions → Activar avisos → Run workflow).
+# Usa el secreto SUPABASE_ACCESS_TOKEN. Las claves se generan aquí dentro y van directo a Supabase: nunca se imprimen.
+# Se puede repetir: conserva las claves VAPID si ya existen (cambiarlas obligaría a reactivar los teléfonos)
+# y renueva el secreto del cron en Supabase y en Vault a la vez.
+name: Activar avisos
+on:
+  workflow_dispatch:
+jobs:
+  activar:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: dinamuxieqpoiarruhks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: 1. Tabla y claves
+        run: node .github/scripts/activar-avisos.mjs prepare
+      - name: 2. Publicar la función avisos
+        run: supabase functions deploy avisos --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --yes
+      - name: 3. Programar 7:00 a. m. y simular
+        run: node .github/scripts/activar-avisos.mjs schedule

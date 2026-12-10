@@ -19,3 +19,5 @@ jobs:
           version: latest
       - name: Publicar función ia
         run: supabase functions deploy ia --project-ref "$PROJECT_REF" --use-api --yes
+      - name: Publicar función avisos
+        run: supabase functions deploy avisos --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --yes
