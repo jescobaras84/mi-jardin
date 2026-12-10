@@ -2,8 +2,8 @@
 
 Eres **Codex** en este proyecto. Claude trabaja el mismo repo con CLAUDE.md; las reglas son las mismas.
 
-**Antes de empezar, lee completo `CONTEXTO_IA.md`.** Ahí están el resumen, el stack, la estructura, las reglas,
-la sección «Bitácora y ProjectOS» y el Estado actual (qué está hecho y qué sigue).
+**Antes de empezar:** lee `CONTEXTO_IA.md` (reglas completas), luego HANDOFF.md, STATUS.md, PROJECT.md y ROADMAP.md,
+y comprueba que el código real coincide con STATUS.md antes de cambiar nada.
 
 Reglas que no se rompen:
 - Siempre en español; fechas dd/mm/aaaa, zona America/Costa_Rica.
@@ -12,6 +12,8 @@ Reglas que no se rompen:
 - No instalar paquetes sin preguntar. Sin alert/confirm/prompt: diálogos dentro de la página.
 - La app es un solo archivo sin build: app/index.html. Si cambias la app, sube la versión en APP_VERSION (index.html)
   y en VERSION de app/sw.js, o el iPhone no se entera del cambio.
-- Al terminar: explica cómo probarlo en el iPhone, lista los archivos cambiados, actualiza «Estado» en CONTEXTO_IA.md
-  y CLAUDE.md, y agrega tu fila a docs/bitacora.md con «Codex» en la columna Agente.
+- Al terminar: explica cómo probarlo en el iPhone y lista los archivos cambiados. Actualiza STATUS.md y reescribe HANDOFF.md
+  (asistente «Codex» y tu modelo). Agrega al final de CHANGELOG.md una fila:
+  | dd/mm/aaaa | Codex | modelo | historia | resultado | verificación | siguiente |
+  Hazlo todo en el mismo commit.
 - Commits en español. Agrega al final del mensaje la línea: `Agente: Codex`.
