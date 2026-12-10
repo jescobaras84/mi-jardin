@@ -1,15 +1,24 @@
 # HANDOFF — Mi Jardín
-Nota de relevo para la próxima sesión, sea de Claude o de Codex. Reescríbela al terminar cada sesión; el historial va en CHANGELOG.md.
 
-**Última sesión:** 09/12/2026 · Claude · Claude Opus 5.5
-- **Qué se hizo:** se preparó el repo para ProjectOS y Codex (AGENTS.md, PROJECT.md, STATUS.md, ROADMAP.md, HANDOFF.md y CHANGELOG.md) y el script herramientas/projectos/Registrar-en-ProjectOS.cmd. La app no cambió y sigue en la v0.9.2.
-- **Siguiente tarea:** el punto 1 de ROADMAP.md (avisos diarios a las 7:00 a. m.).
-- **Pendiente de Jonathan:** correr Registrar-en-ProjectOS.cmd en la Lenovo y revisar que la ficha quede bien.
+**Última sesión:** 09/12/2026 · Codex · GPT-6
+**Historia:** MJ-20/21 — Avisos diarios a las 7:00 a. m. Costa Rica.
 
-## Cosas que conviene saber
-- La app es un solo archivo (app/index.html), con todo el código dentro de un IIFE. No tiene build ni paquetes.
-- render() usa patch() (morph del DOM) y no innerHTML. Las filas repetidas llevan data-key. Los listeners de change van con bindOnce().
-- Si cambias la app, sube la versión en los dos lugares (APP_VERSION y sw.js); si no, el iPhone sigue con la anterior.
-- Pruebas: `python3 -m http.server 8765` desde app/, más Playwright. Importa los datos de prueba con docs/ejemplo.json (Ajustes → Importar).
-- GitHub Pages a veces falla al publicar («No artifacts named github-pages»). Se arregla volviendo a lanzar el flujo «Publicar Mi Jardín».
-- Nunca pegues claves ni contraseñas en el chat ni en el repo: Jonathan las pone directamente en los secretos de GitHub o Supabase.
+## Resultado
+Implementación local v0.10.0 preparada, sin despliegue ni activación en producción. Ajustes permite suscribir/desuscribir este dispositivo; el service worker muestra el aviso y abre el jardín. Cerrar sesión desactiva antes la suscripción.
+
+Servidor: supabase/functions/avisos (sin dependencias nuevas; reutiliza supabase-js existente), Web Crypto para cifrado y VAPID, tareas calculadas desde eventos, simulación por defecto, autorización con secreto independiente, reserva atómica por dispositivo/día y limpieza de 404/410. Resumen del jardín completo; el reparto por responsable sigue fuera de esta historia.
+
+## Validación
+4 pruebas Node aprobadas: paridad con la PWA, descifrado independiente aes128gcm, firma VAPID y lista de destinos permitidos. Sintaxis de scripts inline, push.js, sw.js e index.ts correcta; diff sin errores de espacios. Sin prueba real de RLS/SQL, Deno desplegado o iPhone.
+
+## Siguiente paso
+Seguir docs/avisos-diarios.md: revisar/aplicar migración 002, configurar VAPID_JWK, VAPID_SUBJECT y PUSH_CRON_SECRET en Supabase; desplegar avisos con autenticación propia, publicar app, suscribir dispositivo y hacer dry_run. Activar Cron solo después de la simulación y validar entrega a las 7:00 a. m. CR. No se añadieron envíos automáticos ni se modificó infraestructura remota.
+
+Reserva previa al envío: un fallo no se reintenta ese día para evitar duplicados; revisar contadores. En iPhone se requiere PWA instalada e iOS 16.4+. Conservar claves VAPID; no pegarlas en chat ni repo.
+
+## Contexto del relevo anterior
+HANDOFF/STATUS originales seguían en Claude del 09/12/2026, preparación para ProjectOS. La sesión Codex de 18:54 a 19:11 marcada «Abandonada» por el usuario no tenía registro en ellos; el árbol inicial estaba limpio. No se recuperaron cambios de esa sesión.
+
+sync.js contiene código de subida de fotos aunque MJ-18 figura pendiente: verificarlo cuando toque esa historia. La app sigue siendo un archivo principal sin build; mantener versiones de app y service worker juntas.
+
+- Commit pendiente: git add y git commit fallaron con Permission denied al crear .git/index.lock; el entorno solo permite lectura de .git. Cambios guardados en el árbol de trabajo, sin staging ni push. Mensaje previsto: Preparar avisos diarios cifrados y activación controlada (v0.10.0), con línea final Agente: Codex.

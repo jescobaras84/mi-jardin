@@ -23,3 +23,16 @@ Estado real del proyecto. Actualízalo al terminar cada historia (quien la haga:
 
 ## Siguiente (ver ROADMAP.md)
 - avisos por persona · probar IA con fotos reales (MJ-13) · fotos a Supabase Storage (MJ-18) · avisos diarios 7:00 a. m. con Web Push desde Supabase (MJ-20/21).
+
+
+## Sesión 09/12/2026 — Codex · GPT-6 — MJ-20/21
+- Base local comprobada: v0.9.2, sin cambios pendientes antes de empezar. HANDOFF y STATUS no registraban la sesión Codex 18:54–19:11 que el usuario marcó «Abandonada» en ProjectOS; no se atribuye trabajo a esa sesión sin evidencia.
+- Implementado localmente v0.10.0 (APP_VERSION y sw.js): activación/desactivación de Web Push por dispositivo en Ajustes, recepción y apertura desde el aviso; desuscripción antes de cerrar sesión.
+- Nueva función avisos: resumen de tareas pendientes calculado desde plantas/eventos sincronizados, cifrado aes128gcm y VAPID con Web Crypto, simulación por defecto, autenticación separada del cron, reserva atómica diaria y eliminación de suscripciones caducadas.
+- Migración 002 con RLS por usuario/jardín, FK de membresía y reserva exclusiva del servidor. Programación 13:00 UTC documentada en docs/avisos-diarios.md; no instalada.
+- Verificado: 4 pruebas Node aprobadas (paridad de tareas, descifrado independiente, firma VAPID y destinos permitidos); sintaxis JS/TS y git diff --check. No se ejecutó SQL/RLS real ni prueba de entrega en iPhone.
+- Estado: implementación preparada; NO desplegada, NO activada. La versión publicada sigue sin verificarse remotamente; no confundir con la versión local 0.10.0.
+- Siguiente dentro de MJ-20/21: revisar migración, configurar secretos privados, desplegar y validar simulación antes de activar Cron y probar iPhone. Después: avisos por responsable.
+- Observación fuera de alcance: sync.js ya contiene subida a Storage; MJ-18 requiere verificar funcionamiento antes de declararlo pendiente o completo.
+
+- Commit pendiente: git add y git commit fallaron con Permission denied al crear .git/index.lock; el entorno solo permite lectura de .git. Cambios guardados en el árbol de trabajo, sin staging ni push. Mensaje previsto: Preparar avisos diarios cifrados y activación controlada (v0.10.0), con línea final Agente: Codex.
