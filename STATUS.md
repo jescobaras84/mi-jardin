@@ -2,7 +2,7 @@
 Estado real del proyecto. Actualízalo al terminar cada historia (quien la haga: Claude o Codex).
 
 **Al 09/12/2026**
-- Versión publicada: **0.9.2** (APP_VERSION en app/index.html y VERSION "mj-0.9.2" en app/sw.js).
+- Versión publicada: **0.10.0** (09/12/2026 19:30). Incluye el botón «Activar avisos», pero los avisos NO funcionan hasta configurar Supabase (migración 002, secretos VAPID y despliegue de la función avisos; ver docs/avisos-diarios.md).
 - En línea: https://jescobaras84.github.io/mi-jardin/ (GitHub Pages, se publica sola con cada push a main).
 - Página de presentación: web/ en Netlify (mi-jardin-ma08.netlify.app).
 - Nube: Supabase (cuenta por correo con código, sincronización, familia, función «ia» con Gemini). No se usa Cloudflare Worker.
@@ -24,15 +24,14 @@ Estado real del proyecto. Actualízalo al terminar cada historia (quien la haga:
 ## Siguiente (ver ROADMAP.md)
 - avisos por persona · probar IA con fotos reales (MJ-13) · fotos a Supabase Storage (MJ-18) · avisos diarios 7:00 a. m. con Web Push desde Supabase (MJ-20/21).
 
-
 ## Sesión 09/12/2026 — Codex · GPT-6 — MJ-20/21
 - Base local comprobada: v0.9.2, sin cambios pendientes antes de empezar. HANDOFF y STATUS no registraban la sesión Codex 18:54–19:11 que el usuario marcó «Abandonada» en ProjectOS; no se atribuye trabajo a esa sesión sin evidencia.
 - Implementado localmente v0.10.0 (APP_VERSION y sw.js): activación/desactivación de Web Push por dispositivo en Ajustes, recepción y apertura desde el aviso; desuscripción antes de cerrar sesión.
 - Nueva función avisos: resumen de tareas pendientes calculado desde plantas/eventos sincronizados, cifrado aes128gcm y VAPID con Web Crypto, simulación por defecto, autenticación separada del cron, reserva atómica diaria y eliminación de suscripciones caducadas.
 - Migración 002 con RLS por usuario/jardín, FK de membresía y reserva exclusiva del servidor. Programación 13:00 UTC documentada en docs/avisos-diarios.md; no instalada.
 - Verificado: 4 pruebas Node aprobadas (paridad de tareas, descifrado independiente, firma VAPID y destinos permitidos); sintaxis JS/TS y git diff --check. No se ejecutó SQL/RLS real ni prueba de entrega en iPhone.
-- Estado: implementación preparada; NO desplegada, NO activada. La versión publicada sigue sin verificarse remotamente; no confundir con la versión local 0.10.0.
+- Estado: la app 0.10.0 quedó publicada en GitHub Pages el 09/12 a las 19:30 (Jonathan subió el commit desde GitHub Desktop). La función avisos NO está desplegada ni activada (el flujo automático solo publica «ia»).
 - Siguiente dentro de MJ-20/21: revisar migración, configurar secretos privados, desplegar y validar simulación antes de activar Cron y probar iPhone. Después: avisos por responsable.
 - Observación fuera de alcance: sync.js ya contiene subida a Storage; MJ-18 requiere verificar funcionamiento antes de declararlo pendiente o completo.
 
-- Commit pendiente: git add y git commit fallaron con Permission denied al crear .git/index.lock; el entorno solo permite lectura de .git. Cambios guardados en el árbol de trabajo, sin staging ni push. Mensaje previsto: Preparar avisos diarios cifrados y activación controlada (v0.10.0), con línea final Agente: Codex.
+- Commit: Codex no pudo escribir en .git (entorno de solo lectura); Jonathan hizo el commit y el push desde GitHub Desktop.

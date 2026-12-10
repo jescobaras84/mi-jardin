@@ -21,4 +21,5 @@ HANDOFF/STATUS originales seguían en Claude del 09/12/2026, preparación para P
 
 sync.js contiene código de subida de fotos aunque MJ-18 figura pendiente: verificarlo cuando toque esa historia. La app sigue siendo un archivo principal sin build; mantener versiones de app y service worker juntas.
 
-- Commit pendiente: git add y git commit fallaron con Permission denied al crear .git/index.lock; el entorno solo permite lectura de .git. Cambios guardados en el árbol de trabajo, sin staging ni push. Mensaje previsto: Preparar avisos diarios cifrados y activación controlada (v0.10.0), con línea final Agente: Codex.
+- Commit: Codex no pudo escribir en .git; Jonathan lo subió desde GitHub Desktop directo a main, así que la app 0.10.0 ya está publicada (el botón de avisos aparece pero falla hasta configurar Supabase).
+- Revisión de Claude (09/12, 19:40): sin secretos en app/, 4 pruebas Node aprobadas, la app carga sin errores. Pendiente de mejora: si la función avisos no está desplegada, el botón pide permiso y luego muestra un error genérico; conviene ocultarlo o explicarlo mientras no esté activo.
