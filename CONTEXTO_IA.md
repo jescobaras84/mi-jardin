@@ -17,7 +17,7 @@ Sacar la app de Claude: PWA instalable (GitHub Pages) + IndexedDB + Supabase (fa
   Proveedor principal Gemini Flash (nivel gratis); respaldo DeepSeek Flash si 429/5xx. Cron 7:00 CR (13:00 UTC) → Web Push.
 
 ## Estructura
-app/ (index.html, js/, css/, icons/, manifest.webmanifest, sw.js) · worker/ · supabase/ (migraciones SQL) · docs/
+app/ (index.html, js/, css/, icons/, manifest.webmanifest, sw.js) · supabase/ (migraciones SQL y funciones) · docs/ (bitacora.md) · herramientas/projectos/ · web/ (página en Netlify)
 
 ## Reglas
 - Siempre en español; fechas dd/mm/aaaa, zona America/Costa_Rica.
@@ -28,6 +28,15 @@ app/ (index.html, js/, css/, icons/, manifest.webmanifest, sw.js) · worker/ · 
 - No instalar paquetes sin preguntar. Sin alert/confirm/prompt: diálogos dentro de la página.
 - Conservar: tareas calculadas a partir de eventos (no guardadas), validación del JSON de la IA, guía local de síntomas sin conexión.
 - Al terminar cada historia: explicar cómo probarla en el iPhone y listar archivos cambiados; actualizar "Estado" abajo.
+
+## Bitácora y ProjectOS (Claude y Codex)
+- Este repo lo trabajan Claude (CLAUDE.md) y Codex (AGENTS.md) con las mismas reglas. Cada uno se identifica como «Claude» o «Codex».
+- Al cerrar cada historia, agrega UNA fila al final de docs/bitacora.md (sin borrar ni editar filas anteriores):
+  | dd/mm/aaaa | Claude o Codex | ID y nombre de la historia | Qué quedó hecho | Cómo se verificó | Siguiente paso |
+  Sin el carácter «|» dentro de las celdas. Esa fila va en el mismo commit que el cambio.
+- Si la skill ProjectOS está disponible (Claude Code o Codex en la Lenovo de Jonathan), guarda además el avance con ella:
+  resultado, verificación y siguiente tarea, usando la tarea existente si ya hay una con ese nombre.
+- En la nube (sin ProjectOS) basta con la fila de la bitácora: herramientas/projectos/Registrar-en-ProjectOS.cmd la pasa a ProjectOS después.
 
 ## Estado (21 nov 2026)
 - Hecho: Sprint 0 completo (PWA en https://jescobaras84.github.io/mi-jardin/, IndexedDB, importar/exportar).
@@ -40,4 +49,5 @@ app/ (index.html, js/, css/, icons/, manifest.webmanifest, sw.js) · worker/ · 
 - Hecho (25 nov): v0.9.0 — botón «Húmeda» en la tarea de riego (log kind "humeda" con dias=2: corre el riego sin anotar riego; con 3 en 30 días sugiere regar cada +2 días, plant.waterAdjOn) · Mis productos (log kind "producto" sin planta: name, uso abono|plaga|hongo|otro, dosis, casero, recId; al abonar se elige producto → log.prodId/prod; botón «Fumigué / apliqué» → log kind "aplica") · recetario con categoría «Abonos caseros» (compost, humus de lombriz, bokashi, cáscara de huevo; mito: agua de banano).
 - Hecho (28 nov): v0.9.1 — pulido con la skill unslop (Damir Sokolovsky, CC BY 4.0): dirección «sereno, exacto, de huerta»; sin emojis en la interfaz (todo con iconos Lucide, incluido el ✕ de cerrar); tareas e iconos neutros, el rojo solo para lo urgente y lo atrasado; «Húmeda» como botón de texto; filtros de Plantas en un renglón; detalle propio: «etiqueta de vivero» (función av(): inicial con agujero perforado y tono por categoría, TONO_CAT) cuando la planta no tiene foto; selector de emoji retirado del formulario (el campo emoji se conserva en los datos).
 - Hecho (28 nov): v0.9.2 — render sin parpadeo: render() ya no reemplaza innerHTML; patch()/morphKids()/morphNode() actualizan solo lo distinto (claves data-key en tareas, alertas y tarjetas; data-k en la hoja para rearmarla al cambiar de hoja; fotos ya cargadas no se recargan; bindOnce() evita listeners duplicados) · fotos: sin capture="environment", el teléfono ofrece cámara o galería en todos los botones de foto.
+- Hecho (9 dic): AGENTS.md para Codex · docs/bitacora.md (una fila por historia, con agente) · herramientas/projectos/Registrar-en-ProjectOS.cmd registra la ficha en ProjectOS (Lenovo) y pasa la bitácora y los pendientes como tareas.
 - Siguiente: avisos por persona · probar IA con fotos reales (MJ-13) · fotos a Supabase Storage (MJ-18) · avisos diarios 7:00 a. m. con Web Push desde Supabase (MJ-20/21).

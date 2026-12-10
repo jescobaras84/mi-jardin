@@ -4,3 +4,6 @@ datos*.json
 .dev.vars
 node_modules/
 .wrangler/
+
+# Resultado local del registro en ProjectOS
+herramientas/projectos/resultado-*.txt
